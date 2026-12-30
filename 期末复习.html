@@ -71,6 +71,18 @@
 #credits h2{margin:0;color:#96431c;font-size:18px;letter-spacing:.12em}
 #credits strong{color:#113937;font-size:19px}
 @media(max-width:820px){#credits:not([hidden]){display:grid;justify-content:start;gap:2px;padding:12px 5%;font-size:14px}#credits strong{font-size:17px}}
+article strong{font-weight:700;color:#123f39}
+.homework{line-height:1.95;font-size:16px}
+.homework .math.display,.homework table{display:block;max-width:100%;overflow-x:auto;padding:6px 0}
+.homework .math.display{background:#f5f8f6;border-radius:6px;padding:8px 12px}
+.homework .katex-display{margin:.45em 0}
+.homework .katex-display>.katex{text-align:left}
+.homework .math:not(.display){display:inline-block;max-width:100%;vertical-align:middle;overflow:auto;padding:2px 0}
+.homework h2[data-page]{font-size:15px;border-bottom:1px solid #bdd4ca;padding:10px 0}
+.homework h3{margin-top:1.3em}
+.matrix-pair{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0;break-inside:avoid}
+.homework details{margin-top:25px}
+@media(max-width:660px){.homework{font-size:15px}.homework .katex{font-size:1.05em}}
 </style>
 <header><b>离散数学 <em>Ⅰ</em></b><nav></nav><span class="plan-links"><a href="使用说明.html">使用说明</a></span></header>
 <section id="credits" aria-labelledby="thanks" hidden><h2 id="thanks">特别鸣谢</h2><span>清华大学软件学院 <strong>贺飞老师</strong></span><span>小班辅导讲义提供者 <strong>水至月生</strong></span></section>
@@ -113,6 +125,7 @@ function show(){
  let a=list.querySelector('.on');if(a)list.scrollTop=a.offsetTop-list.offsetTop-list.clientHeight*.38
  $('#position').textContent=d.g+'　'+(ids.indexOf(i)+1)+' / '+ids.length
  $('#mark').textContent=fav.includes(i)?'★ 已收藏':'☆ 收藏'
+ article.classList.toggle('homework',d.g==='作业')
  article.innerHTML='<div id=badge>离散数学　 /　'+d.g+'</div><h1></h1><div class=links></div>'+d.b
  for(const fold of article.querySelectorAll('details.pages')){
   const pages=document.createElement('div')
@@ -168,10 +181,9 @@ function locate(article,i,spot,preview=false){
  let target=article.querySelector('#part'+(Number(spot)||0))
  if(i.startsWith('h')&&spot){
   const n=Number(i.slice(1))
-  if(n<=4)target=[...article.querySelectorAll('p strong')].find(a=>a.textContent.split('–')[0]===spot)?.parentElement
+  if(n<=4)target=[...article.querySelectorAll('p strong')].find(a=>a.textContent.split('–')[0]===spot || (/^\d+–\d+$/.test(a.textContent)&&Number(spot)>=Number(a.textContent.split('–')[0])&&Number(spot)<=Number(a.textContent.split('–')[1])))?.parentElement
   else if(n>=8&&n<=10){
-   target=article.querySelectorAll('img')[Number(spot)-1]
-   for(let img of article.querySelectorAll('img'))if(img.closest('details')===null){img.style.aspectRatio='1500/2121';img.style.width='100%';img.style.objectFit='contain'}
+   target=article.querySelector('[data-page="'+Number(spot)+'"]')
   }else target=[...article.querySelectorAll('h2,h3,h4')].find(a=>a.textContent.match(/\d+/)?.[0]===spot)
   target=highlightHomework(article,n,target)
   target?.classList.add('focus')
@@ -257,7 +269,7 @@ const closePeek=(()=>{
    top:above?'auto':r.bottom+4+'px',bottom:above?innerHeight-r.top+4+'px':'auto'
   })
   panel.querySelector('b').textContent=grid?'课件 · 第 '+a.textContent+' 页':a.textContent
-  body.innerHTML=d.b
+  body.classList.toggle('homework',d.g==='作业');body.innerHTML=d.b
   classroom.mount(id,body)
   for(const el of body.querySelectorAll('.math'))katex.render(el.textContent,el,{displayMode:el.classList.contains('display'),throwOnError:false,strict:false})
   const target=locate(body,id,spot,true)
