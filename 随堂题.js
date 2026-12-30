@@ -53,7 +53,7 @@ function mount(id,article){
   let note=el('.qnotice'),field=el('.exported')
   if(!lines.length){note.textContent=' 本浏览器还没有重做错题。';return}
   let text='随堂题网页重做记录，含已改对的历史错题。按编号查随堂题与解析.md，逐项回测，不要提前展示答案。\n'+lines.join('\n')
-  try{await navigator.clipboard.writeText(text);field.hidden=true;note.textContent=' 已复制 '+lines.length+' 题，可粘贴给 AI 或追加到五日交接。'}
+  try{await navigator.clipboard.writeText(text);field.hidden=true;note.textContent=' 已复制 '+lines.length+' 题，可粘贴到复习笔记中。'}
   catch{field.value=text;field.hidden=false;field.select();note.textContent=' 请复制下面的记录。'}
  }
  el('.reveal').onclick=()=>{box.hidden=!box.hidden;el('.reveal').textContent=box.hidden?'看解析':'收起解析'}
