@@ -66,8 +66,14 @@
 .pages .refs a:is(:hover,:focus-visible,.previewing){background:#146354;color:white;border-color:#146354;outline:none}
 @media(max-width:820px){.pages .refs{gap:9px}.pages .refs a{width:60px;height:56px;font-size:20px}}
 @media print{#peek:not([hidden]){display:none}}
+
+#credits:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px 28px;flex-wrap:wrap;padding:14px 3%;background:#fff2dd;border-bottom:1px solid #edd3ac;color:#304a45;font-size:16px}
+#credits h2{margin:0;color:#96431c;font-size:18px;letter-spacing:.12em}
+#credits strong{color:#113937;font-size:19px}
+@media(max-width:820px){#credits:not([hidden]){display:grid;justify-content:start;gap:2px;padding:12px 5%;font-size:14px}#credits strong{font-size:17px}}
 </style>
 <header><b>离散数学 <em>Ⅰ</em></b><nav></nav><span class="plan-links"><a href="五日复习.html">五日复习 ↗</a>　<a href="备考助手.md">使用说明 ↗</a></span></header>
+<section id="credits" aria-labelledby="thanks" hidden><h2 id="thanks">特别鸣谢</h2><span>清华大学软件学院 <strong>贺飞老师</strong></span><span>小班辅导讲义提供者 <strong>水至月生</strong></span></section>
 <div class=grid><aside><input id=q type=search placeholder="全库搜索 · 题号 / 知识点 / 关键词"><div class=row><select id=filter aria-label=筛选></select><small id=num></small></div><div id=list></div></aside>
 <main><div class=row><small id=position></small><button id=pick>随机练习</button><button id=mark>☆ 收藏</button><button onclick="move(-1)">←</button><button onclick="move(1)">→</button></div><article></article>
 <div id=bottom class=row><button onclick="move(-1)">← 上一条</button><button onclick="move(1)">下一条 →</button></div><div class=note>离线资料 · 点击原图放大，再点关闭。OCR 仅供检索，符号请核对原图。收藏保存在本机当前浏览器。</div></main></div>
@@ -99,6 +105,7 @@ function go(i){if(!i){article.textContent='当前没有条目，试试其他关�
 function show(){
  closePeek()
  let [i,spot]=location.hash.slice(1).split('~');if(!Object.hasOwn(D,i))i='map';cur=i;let d=D[i]
+ $('#credits').hidden=i!=='map'
  if(!ids.includes(i)||(!q.value&&g!=='收藏'&&g!==d.g)){g=d.g;q.value='';setup();find()}
  if(g==='随堂题'&&spot&&[...f.options].some(t=>t.value===spot)&&classroom.match(i,spot)){q.value='';f.value=spot;find()}
  for(let a of list.children)a.classList.toggle('on',a.dataset.id===i)

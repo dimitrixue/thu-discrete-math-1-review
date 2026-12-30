@@ -2,6 +2,8 @@
 
 清华大学离散数学（1）离线 / 在线一体化复习网站，整合课程导图、17 讲精讲讲义、课件原页、作业与答案、小班辅导、书院样卷、计算机系往年卷、教材习题与解答，以及五日复习打卡计划。
 
+> **特别鸣谢**　感谢清华大学软件学院 **贺飞老师**，感谢 **水至月生** 提供小班辅导讲义。
+
 - **在线访问（GitHub Pages）**：<https://dimitrixue.github.io/thu-discrete-math-1-review/>
   - 期末复习主站：<https://dimitrixue.github.io/thu-discrete-math-1-review/期末复习.html>
   - 五日复习计划：<https://dimitrixue.github.io/thu-discrete-math-1-review/五日复习.html>
