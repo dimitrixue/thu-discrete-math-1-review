@@ -8,3 +8,11 @@ Desktop.ini
 /九日复习.html
 /九日复习.md
 /备考助手.md
+
+# Keep teacher and tutorial material local
+/小班辅导/
+/课件/
+/原页/[89]-*
+/原页/[12][0-9]-*
+/原页/L15-*
+*.zip

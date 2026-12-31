@@ -1,5 +1,5 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>离散数学 1 · 期末复习</title>
-<link rel=stylesheet href=katex/katex.min.css><script src=katex/katex.min.js></script><script src=资料.js></script><script src=随堂题.js></script>
+<link rel=stylesheet href=katex/katex.min.css><script src=katex/katex.min.js></script><script src="资料.js?v=15-1"></script><script src=随堂题.js></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#182f34;background:#f4f4ef;font:15px/1.8 "Microsoft YaHei",sans-serif}button,input,select{font:inherit;color:inherit;border:1px solid #d6dfdb;border-radius:7px;padding:5px 11px;background:white;cursor:pointer}button:hover,a:hover{color:#c35429;background:#fff5eb}a{text-decoration:none;color:#08685e}header{background:#113937;color:white;display:flex;align-items:center;gap:22px;padding:14px 3%;flex-wrap:wrap}header b{font:700 21px Georgia,"Microsoft YaHei"}header em{color:#ffbc75;font-style:normal}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{background:none;border:0;font-size:14px}nav .on{background:#e0eee4;color:#153e35}header a{color:white;margin-left:auto;font-size:13px}.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;max-width:1500px;margin:22px auto;padding:0 3%}aside{position:sticky;top:16px;align-self:start;max-height:96vh;display:flex;flex-direction:column;gap:10px;min-width:0}input{width:100%;cursor:text;padding:9px 13px}#list{overflow:auto;min-height:0;padding:0 5px 6px 0}#list a{display:block;padding:9px 12px;color:#365354;border-radius:6px;font-size:14px;overflow-wrap:anywhere}#list a.on{background:#196658;color:#fff}small,.note{color:#637675;font-size:13px}main{min-width:0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row small{margin-right:auto}article{background:white;border:1px solid #e0e6df;border-radius:14px;margin-top:13px;padding:clamp(16px,3vw,46px);overflow-wrap:anywhere}h1{font-size:clamp(21px,2.3vw,32px);margin:0 0 15px;line-height:1.45}h2{font-size:21px;color:#146354}h3,h4{color:#9c4b27;margin-top:1.8em}p,li{line-height:1.95}article img{display:block;max-width:100%;height:auto;margin:15px auto;cursor:zoom-in}details{border-top:1px solid #e1e6df;margin:15px 0}summary{cursor:pointer;color:#146354;font-weight:bold;padding:14px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.8 "Microsoft YaHei";background:#f6f7f3;padding:16px}table{display:block;overflow:auto;border-collapse:collapse}td,th{padding:6px 10px;border:1px solid #dce3dc}.katex-display{overflow:auto hidden;padding:5px 0}.katex{font-size:1.08em}.links{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 24px}.links a{padding:4px 9px;border-radius:5px;background:#edf6f1;font-size:13px}.map{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.map section{border-left:2px solid #c9dbd3;padding-left:17px}.map strong{color:#aa532d;display:block;font-size:17px;position:relative}.map strong:before{content:'';position:absolute;left:-23px;top:10px;border-radius:50%;background:#c36235;width:10px;height:10px}.map a{display:block;padding:9px 0;border-bottom:1px dotted #d2dad6}.map span{display:block;font-size:13px;color:#62736f}.map section:first-child{background:#eff5ef;padding:16px 25px;border-radius:8px}.map section:first-child:after{content:'选择 12　判断 7　填空 18　解答 63';color:#385554;font-size:13px}#bottom{margin:20px 0}#bottom button:last-child{margin-left:auto}blockquote{border-left:3px solid #ac642d;margin:15px 0;padding-left:12px}#filter{max-width:100%}dialog{max-height:96vh;max-width:98vw;border:none;padding:8px}dialog::backdrop{background:#122927cf}dialog img{cursor:zoom-out;max-width:none}#badge{letter-spacing:2px;color:#a44e29;font-size:12px}
 @media(max-width:820px){header{gap:9px;padding:12px}header a{display:none}nav{gap:1px}nav button{padding:3px 5px}.grid{display:block;margin:13px auto}aside{position:static;max-height:none}#list{max-height:135px}#list a{padding:4px 9px}main{margin-top:16px}.map{grid-template-columns:1fr}button{font-size:13px}.row{gap:5px}article{padding:15px}.math{display:inline-block;max-width:100%;overflow:auto;vertical-align:middle}.display{display:block}}
@@ -86,7 +86,7 @@ article strong{font-weight:700;color:#123f39}
 </style>
 <header><b>离散数学 <em>Ⅰ</em></b><nav></nav><span class="plan-links"><a href="使用说明.html">使用说明</a></span></header>
 <section id="credits" aria-labelledby="thanks" hidden><h2 id="thanks">特别鸣谢</h2><span>清华大学软件学院 <strong>贺飞老师</strong></span><span>小班辅导讲义提供者 <strong>水至月生</strong></span></section>
-<div class=grid><aside><input id=q type=search placeholder="全库搜索 · 题号 / 知识点 / 关键词"><div class=row><select id=filter aria-label=筛选></select><small id=num></small></div><div id=list></div></aside>
+<div class=grid><aside><input id=q type=search placeholder="搜索 · 课件 函数 / 全库 偏序"><div class=row><select id=filter aria-label=筛选></select><small id=num></small></div><div id=list></div></aside>
 <main><div class=row><small id=position></small><button id=pick>随机练习</button><button id=mark>☆ 收藏</button><button onclick="move(-1)">←</button><button onclick="move(1)">→</button></div><article></article>
 <div id=bottom class=row><button onclick="move(-1)">← 上一条</button><button onclick="move(1)">下一条 →</button></div><div class=note>离线资料 · 点击原图放大，再点关闭。OCR 仅供检索，符号请核对原图。收藏保存在本机当前浏览器。</div></main></div>
 <footer style="text-align:center;padding:18px 4%;border-top:1px solid #d6dfdb;color:#47635c;font-size:14px">本站为非营利项目，仅供个人复习使用。　<a href="使用说明.html#notice">项目声明与侵权联系删除</a></footer>
@@ -104,17 +104,46 @@ function setup(){
  if(['习题','例题与精要'].includes(g))for(let n of [1,2,3,4,5,9,10,11,12])f.add(new Option('第 '+n+' 章',n))
  if(g==='随堂题')classroom.options(f)
  if(g==='课件')for(let x of all.filter(i=>i.startsWith('g')))f.add(new Option(D[x].t,x))
+ if(g==='课件')f.add(new Option('15 期末总结 · 复习课','l15-'))
  if(g==='例题与精要')f.add(new Option('仅例号命中页','ex'))
  f.hidden=f.length===1;list.hidden=g==='导图'&&!q.value
 }
-function find(){
- list.hidden=g==='导图'&&!q.value;let words=q.value.trim().toLowerCase().split(/\s+/)
- ids=all.filter(i=>{let d=D[i];return words[0]?words.every(w=>d.search.includes(w)):(g==='收藏'?fav.includes(i):d.g===g)&&(!f.value||d.c==f.value||g==='随堂题'&&classroom.match(i,f.value)||d.r.includes(f.value)||f.value==='ex'&&d.t.includes(' · 例 '))})
- $('#num').textContent=(words[0]?'全库 ':'')+ids.length+' 条'
- list.replaceChildren(...ids.map(i=>{let a=document.createElement('a');a.href='#'+i;a.textContent=(words[0]?D[i].g+' / ':'')+D[i].t;a.dataset.id=i;a.className=i===cur?'on':'';return a}))
+function parseQuery(){
+ const parts=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+ let scope='',words=[]
+ for(let word of parts){
+  const key=['全库',...groups,'小班','ppt'].find(k=>word===k||(['课件','小班辅导','ppt'].includes(k)&&word.startsWith(k)))
+  if(key&&!scope){
+   scope=key==='ppt'?'课件':key==='小班'?'小班辅导':key
+   word=word.slice(key.length).replace(/^[：:]/,'')
+  }
+  if(word)words.push(word)
+ }
+ return {scope:scope||(!parts.length||f.value||g==='课件'||g==='小班辅导'||g==='收藏'?g:'全库'),words}
 }
-function go(i){if(!i){article.textContent='当前没有条目，试试其他关键词或栏目。';cur='';$('#position').textContent='';return}
+function find(){
+ const {scope,words}=parseQuery()
+ list.hidden=g==='导图'&&!q.value
+ ids=all.filter(i=>{
+  const d=D[i]
+  if(scope==='收藏'?!fav.includes(i):scope!=='全库'&&d.g!==scope)return false
+  if(scope===g&&f.value&&!(f.value==='l15-'?i.startsWith('l15-'):d.c==f.value||g==='随堂题'&&classroom.match(i,f.value)||d.r.includes(f.value)||f.value==='ex'&&d.t.includes(' · 例 ')))return false
+  return words.every(w=>d.search.includes(w))
+ })
+ if(scope==='课件'&&words.length){
+  const score=i=>words.every(w=>norm(D[i].t).includes(w))?0:words.every(w=>norm(D[i].k.slice(D[D[i].r[0]]?.t.length||0)).includes(w))?1:2
+  ids.sort((a,b)=>score(a)-score(b))
+ }
+ $('#num').textContent=(q.value?scope+' ':'')+ids.length+' 条'
+ list.replaceChildren(...ids.map(i=>{let a=document.createElement('a');a.href='#'+i;a.textContent=(scope==='全库'?D[i].g+' / ':'')+D[i].t;a.dataset.id=i;a.className=i===cur?'on':'';return a}))
+}
+function go(i){if(!i){$('#credits').hidden=true;article.textContent='当前没有条目，试试其他关键词或栏目。';cur='';$('#position').textContent='';return}
  if(location.hash==='#'+i)show();else location.hash=i}
+function centerResult(){
+ const a=list.querySelector('.on')
+ if(a)list.scrollTop+=a.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight*.38
+}
+window.addEventListener('resize',centerResult)
 function show(){
  closePeek()
  let [i,spot]=location.hash.slice(1).split('~');if(!Object.hasOwn(D,i))i='map';cur=i;let d=D[i]
@@ -122,7 +151,7 @@ function show(){
  if(!ids.includes(i)||(!q.value&&g!=='收藏'&&g!==d.g)){g=d.g;q.value='';setup();find()}
  if(g==='随堂题'&&spot&&[...f.options].some(t=>t.value===spot)&&classroom.match(i,spot)){q.value='';f.value=spot;find()}
  for(let a of list.children)a.classList.toggle('on',a.dataset.id===i)
- let a=list.querySelector('.on');if(a)list.scrollTop=a.offsetTop-list.offsetTop-list.clientHeight*.38
+ centerResult()
  $('#position').textContent=d.g+'　'+(ids.indexOf(i)+1)+' / '+ids.length
  $('#mark').textContent=fav.includes(i)?'★ 已收藏':'☆ 收藏'
  article.classList.toggle('homework',d.g==='作业')
@@ -199,7 +228,7 @@ function locate(article,i,spot,preview=false){
 }
 function move(n){let k=ids.indexOf(cur);if(ids[k+n])go(ids[k+n])}
 q.oninput=()=>{find();if(ids.length&&q.value)go(ids[0]);else if(!ids.length)go('');else go(ids.includes(cur)?cur:ids[0])}
-f.onchange=()=>{q.value='';find();go(ids[0])}
+f.onchange=()=>{find();go(ids[0])}
 $('#mark').onclick=()=>{if(!cur)return;fav=fav.includes(cur)?fav.filter(x=>x!==cur):fav.concat(cur);try{localStorage.dm1=JSON.stringify(fav)}catch{}$('#mark').textContent=fav.includes(cur)?'★ 已收藏':'☆ 收藏';if(g==='收藏'){find();go(ids[0])}}
 $('#pick').onclick=()=>{if(g==='随堂题'){let a=ids.filter(i=>D[i].g==='随堂题'&&i!==cur);if(a.length)go(a[Math.floor(Math.random()*a.length)]);else if(ids.length)go(ids[0]);return}let p=(g==='习题'||g==='收藏'?ids:all).filter(i=>D[i].g==='习题'&&i!==cur);if(!p.length)p=all.filter(i=>D[i].g==='习题');go(p[Math.floor(Math.random()*p.length)])}
 article.addEventListener('click',e=>{

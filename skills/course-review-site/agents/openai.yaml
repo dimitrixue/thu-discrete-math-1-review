@@ -1,0 +1,4 @@
+interface:
+  display_name: "学科复习网站搭建"
+  short_description: "从课件与题库清点到可搜索、可练习的个性化复习网站"
+  default_prompt: "请用 $course-review-site 带我整理课程资料并搭建复习网站，先清点已有资料和缺口，再做可用的第一讲。"
